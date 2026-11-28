@@ -24,10 +24,10 @@ This creates `tests/getting-started.yaml`. **`--mock` is an explicitly labeled e
 
 ### First HTTP check
 
-To exercise the real HTTP adapter without provider credentials, start the included local fixture in one terminal:
+To exercise the real HTTP adapter without provider credentials, download the [local fixture](https://github.com/Ozperium/agentspec/blob/2ab15e35958a8db757d3eb4c339d767584ab8e09/examples/http-agent.cjs) from GitHub and start it in one terminal. The published `0.2.0` npm package does not include this file.
 
 ```bash
-node ./node_modules/@ozperium/agentspec/examples/http-agent.cjs
+curl -fsSLo http-agent.cjs https://raw.githubusercontent.com/Ozperium/agentspec/2ab15e35958a8db757d3eb4c339d767584ab8e09/examples/http-agent.cjs && node http-agent.cjs
 ```
 
 Then, from the project where `tests/getting-started.yaml` was created, run:
