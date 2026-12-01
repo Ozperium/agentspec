@@ -36,21 +36,25 @@ Then, from the project where `tests/getting-started.yaml` was created, run:
 npx agentspec run --endpoint http://127.0.0.1:3000/chat
 ```
 
-This should pass one case through an actual HTTP request. The fixture is a deterministic local responder, not an AI agent; replace its endpoint with your own application before relying on results.
+This should pass one case through an actual HTTP request. The fixture is a deterministic local responder, not an AI agent.
+
+### Test your own HTTP agent
+
+Stop the fixture with Ctrl+C and start your application. Save the example below as `agent-tests/support.yaml`, then adapt the input and expectation to what your application should return.
 
 ```yaml
 name: my-agent-tests
 tests:
-  - name: handles greeting
-    input: hello
+  - name: explains how to reset a password
+    input: How do I reset my password?
     expect:
-      contains: hello
+      contains: reset link
 ```
 
-Connect your real HTTP agent:
+Replace the URL below with your application's endpoint. `--dir agent-tests` runs your own suite without picking up the demo in `tests/getting-started.yaml`.
 
 ```bash
-npx agentspec run --endpoint http://127.0.0.1:3000/chat
+npx agentspec run --dir agent-tests --endpoint http://127.0.0.1:8080/chat
 ```
 
 Choose exactly one of `--endpoint`, `--agent`, or `--mock`. There is no implicit mock fallback. Failed tests exit with code 1, with or without `--ci`. Missing suites and filters matching zero tests are errors, not green runs.
