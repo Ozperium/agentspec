@@ -26,7 +26,8 @@ const server = http.createServer((req, res) => {
     const files = packed.files.map(file => file.path);
     for (const required of ['dist/index.js', 'dist/index.d.ts', 'dist/cli.js', 'examples/ollama-agent.cjs', 'examples/ollama-tests/live.yaml']) assert.ok(files.includes(required), `missing packed file: ${required}`);
     assert.ok(files.every(file => !file.startsWith('.agentspec/') && !file.startsWith('node_modules/') && !file.endsWith('.env')));
-    execFileSync('npm', ['install', path.join(root, packed.filename), '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: root, encoding: 'utf8', timeout: 60000 });
+    // A manifestless cwd can make npm install into an ancestor project.
+    execFileSync('npm', ['install', '--prefix', root, path.join(root, packed.filename), '--ignore-scripts', '--no-audit', '--no-fund'], { cwd: root, encoding: 'utf8', timeout: 60000 });
     const installed = path.join(root, 'node_modules/@ozperium/agentspec');
     const api = require(installed);
     for (const name of ['runAll', 'HTTPAgent', 'VercelAIAgent', 'saveRun']) assert.equal(typeof api[name], 'function');
